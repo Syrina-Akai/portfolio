@@ -1,0 +1,223 @@
+/* 1. CONFIGURATION & THEME */
+:root {
+    --bg: #161e31;          /* Deep Navy */
+    --card-bg: #2d3250;     /* Slate Blue */
+    --accent: #f8b17a;      /* Sunset Orange */
+    --tag-bg:#676f8d;     /* Muted Blue-Grey */
+    --text-muted: #424769;  /* Muted Blue-Grey */
+    --white: #ffffff;       /* Pure White */
+}
+
+/* 2. BASE STYLES */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', 'Montserrat', system-ui, sans-serif;
+    background-color: var(--bg);
+    color: var(--white); /* White text for contrast on dark navy */
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* 3. FULL-SCREEN HERO INTRODUCTION */
+.profile-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5rem;
+    min-height: 100vh;
+    padding: 2rem 0;
+    box-sizing: border-box;
+}
+
+.profile-top header {
+    flex: 0 0 350px;
+}
+
+.profile-top header h1 { 
+    font-family: 'Montserrat', sans-serif;
+    font-size: 3.5rem; 
+    line-height: 1.1; 
+    margin: 0; 
+    color: var(--accent);
+    text-transform: uppercase;
+}
+
+.profile-top header p { 
+    font-size: 1.1rem; 
+    margin-top: 1.5rem; 
+    color: var(--white); 
+    letter-spacing: 1px;
+    font-weight: 500;
+}
+
+.profile-top .about-content {
+    flex: 1;
+    font-size: 1.2rem;
+    color: var(--white);
+    line-height: 1.8;
+}
+
+.profile-top .about-content b { 
+    color: var(--accent); 
+}
+
+.about-content{
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 1.5rem;
+    border-radius: 12px;
+}
+
+/* 4. SECTION WRAPPER */
+section {
+    position: relative;
+    border: 1px solid var(--card-bg);
+    border-radius: 16px;
+    padding: 4rem 2rem 3rem 2rem;
+    margin-bottom: 8rem;
+    scroll-margin-top: 100px; 
+}
+
+section h2 {
+    position: absolute;
+    top: -24px;
+    left: 30px;
+    background: var(--bg);
+    padding: 0 15px;
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.8rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--accent);
+}
+
+/* 5. STRUCTURED GRID SYSTEM */
+.content-area {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+/* 6. CARD STYLES */
+.card {
+    background: var(--card-bg);
+    padding: 1.8rem;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-sizing: border-box;
+    text-decoration: none; 
+    color: inherit; 
+    cursor: pointer;
+}
+
+.card h3 { 
+    margin: 0 0 0.75rem 0; 
+    font-size: 1.1rem; 
+    color: var(--accent); /* Headings stand out in orange */
+    text-decoration: none;
+}
+
+.card p { 
+    font-size: 0.9rem; 
+    color: var(--white); 
+    margin: 0;
+    flex-grow: 1;
+    text-decoration: none;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 4px 15px var(--accent);
+    border-color: var(--accent);
+    text-decoration: none;
+}
+
+/* 7. TAG CLOUD */
+.tags-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: flex-start;
+    margin-top: 1.5rem;
+}
+
+.skill-tag {
+    background: var(--tag-bg);
+    color: var(--white);
+    padding: 0.3rem 0.7rem;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: 500;
+    border: 1px solid var(--text-muted);
+}
+
+/* 8. SPECIAL CENTERING (3+1 Layout) */
+.content-area .card:nth-child(4):last-child {
+    grid-column: 2;
+}
+
+/* 9. FOOTER */
+footer {
+    text-align: center;
+    padding: 6rem 0;
+    border-top: 1px solid var(--card-bg);
+}
+
+footer h2 { 
+    color: var(--accent); 
+    text-transform: uppercase; 
+    letter-spacing: 2px; 
+    margin-bottom: 2rem; 
+}
+
+footer a { 
+    color: var(--white); 
+    text-decoration: none; 
+    font-weight: 600;
+    margin: 0 1rem;
+    transition: color 0.2s;
+}
+
+footer a:hover { 
+    color: var(--accent); 
+}
+
+
+/* 10. REVEAL ANIMATIONS */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 11. RESPONSIVE DESIGN */
+@media (max-width: 1000px) {
+    .profile-top { flex-direction: column; text-align: center; gap: 2rem; }
+    .profile-top header { flex: none; width: 100%; }
+    .content-area { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 650px) {
+    .profile-top header h1 { font-size: 2.5rem; }
+    .content-area { grid-template-columns: 1fr; }
+    section { padding: 4rem 1.5rem 2rem 1.5rem; }
+}

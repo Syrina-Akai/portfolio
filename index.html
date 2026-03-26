@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>Portfolio | AI & Web of Things Researcher</title>
+</head>
+<body>
+
+    <div class="container">
+        <div class="profile-top reveal">
+            <header>
+                <h1>FLICI Syrine Mahdia</h1>
+                <p>PhD Student in AI & Web of Things <br> Teaching Assistant</p>
+            </header>
+
+            <div class="about-content">
+                <p>
+                    I am a second-year PhD researcher focusing on the intersection of <b>Artificial Intelligence</b> and the <b>Web of Things (WoT)</b>. 
+                    My work involves bridging physical device connectivity with intelligent systems, utilizing W3C standards and semantic web technologies. 
+                    In addition to research, I am a Teaching Assistant dedicated to active learning methodologies in computer and data science.
+                </p>
+            </div>
+        </div>
+
+        <section id="education" class="reveal">
+            <h2>Education</h2>
+            <div class="content-area">
+                <div class="card">
+                    <h3>PhD in Artificial Intelligence</h3>
+                    <p>Specialization: ML & Web of Things</p>
+                    <p>USTHB | 2025 - Present</p>
+                </div>
+                <div class="card">
+                    <h3>Master's in Artificial Intelligence</h3>
+                    <p>Specialization: NLP & Computer vision</p>
+                    <p>USTHB | 2021 - 2023</p>
+                </div>
+                <div class="card">
+                    <h3>Bachelor Degree in Computer Science</h3>
+                    <p>Specialization: Mobile Dev</p>
+                    <p>USTHB | 2018 - 2021</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="reveal">
+            <h2>Technical Skills</h2>
+            <div class="content-area">
+                <div class="card">
+                    <h3>Core Tech</h3>
+                    <div class="tags-container">
+                        <span class="skill-tag">ML</span>
+                        <span class="skill-tag">NLP</span>
+                        <span class="skill-tag">Computer vision</span>
+                        <span class="skill-tag">RAG Systems</span>
+                        <span class="skill-tag">Web of Things (WoT)</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Data Science Tools</h3>
+                    <div class="tags-container">
+                        <span class="skill-tag">NumPy</span>
+                        <span class="skill-tag">Pandas</span>
+                        <span class="skill-tag">Scikit-learn</span>
+                        <span class="skill-tag">PyTorch</span>
+                        <span class="skill-tag">TensorFlow</span>
+                        <span class="skill-tag">Seaborn</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Full Stack Tools</h3>
+                    <div class="tags-container">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">JavaFX</span>
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">Node.js (NVM)</span>
+                        <span class="skill-tag">Django</span>
+                        <span class="skill-tag">Docker</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="reveal">
+            <h2>Key Projects</h2>
+            <div class="content-area">
+                <div href="" class="card">
+                    <h3>Intelligent Thing Discovery in WoT</h3>
+                    <p>Researching Smart approaches for things discovery in WoT using recent technologies and implementations.</p>
+                </div>
+                <a href="https://github.com/Syrina-Akai/EdenAI_document_understanding" class="card">
+                    <h3>Document Understanding</h3>
+                    <p>Developed machine learning models for document classification and automatic analysis using NLP techniques.</p>
+                </a>
+                <a href="" class="card">
+                    <h3>Search engine for CISI Dataset</h3>
+                    <p>Designed and implemented a search engine supporting vectorial, Boolean, probabilistic, and data mining models for academic test data.</p>
+                </a>
+                <div class="card">
+                    <h3>Datamining application</h3>
+                    <p>Implemented a graphical user interface (GUI) for classification or clustering using models built from scratch like decision trees, random forest, and KNN.</p>
+                </div>
+                <a href="https://github.com/Syrina-Akai/Puzzles" class="card">
+                    <h3>Puzzle solver</h3>
+                    <p>Developed a Java Swing application to solve 4x4 sliding puzzles using heuristics, genetic algorithms, and particle swarm optimization.</p>
+                </a>
+                <div class="card">
+                    <h3>Inventory of works of art</h3>
+                    <p>Android application using React Native for inventory management of engineering structures (bridges) for the CTTP.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="reveal">
+            <h2>Contact Me</h2>
+            <p>Interested in collaboration or research discussion?</p>
+            <p>
+                <a href="mailto:syrine.flici@gmail.com">Send an Email</a> • 
+                <a href="https://www.linkedin.com/in/syrine-mahdia-flici-6b8774201/" target="_blank">LinkedIn</a> • 
+                <a href="https://github.com/Syrina-Akai" target="_blank">GitHub</a>
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        const observerOptions = { threshold: 0.15 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach((el) => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
